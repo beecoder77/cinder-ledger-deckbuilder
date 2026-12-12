@@ -75,6 +75,7 @@ export function applyShot(game, name, seed) {
     boss.status.burn = 9;
     boss.status.vulnerable = 2;
     boss.intent = { kind: 'attack2', value: 9 };
+    combat.turn = 4; // HP 71/168 + Burn 9 is a mid-fight state, not turn 1
     combat.player.block = 11;
     combat.player.thorns = 3;
     combat.energy = 2;
@@ -83,8 +84,8 @@ export function applyShot(game, name, seed) {
       makeCard('marginalia'), makeCard('closed-book'), makeCard('footnote'),
     ];
     game.ui.floaters.push(
-      { x: 880, y: 210, text: '-27', color: '#ffc53d', size: 40, age: -0.55 },
-      { x: 880, y: 258, text: '♨ BURN 9', color: '#ff7a29', size: 24, age: -0.4 },
+      { x: 880, y: 210, text: '-27', color: '#b45309', size: 40, age: -0.6 },
+      { x: 880, y: 258, text: '♨ BURN 9', color: '#c2410c', size: 24, age: -0.45 },
     );
     return;
   }
@@ -108,8 +109,8 @@ export function applyShot(game, name, seed) {
     makeCard('stoke', true), makeCard('binding-spines'), makeCard('ink-surge'),
   ];
   game.ui.floaters.push(
-    { x: 770, y: 196, text: '-18', color: '#ffc53d', size: 38, age: -0.55 },
-    { x: 770, y: 244, text: '♨ BURN 6', color: '#ff7a29', size: 23, age: -0.4 },
+    { x: 770, y: 196, text: '-18', color: '#b45309', size: 38, age: -0.6 },
+    { x: 770, y: 244, text: '♨ BURN 6', color: '#c2410c', size: 23, age: -0.45 },
   );
   // keep playCard referenced: scenes above are states reachable by it
   void playCard;

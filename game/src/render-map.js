@@ -38,19 +38,19 @@ export function drawTitle(ctx, game) {
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.font = 'bold 92px Georgia, serif';
   ctx.lineWidth = 10; ctx.strokeStyle = 'rgba(0,0,0,0.6)';
-  ctx.strokeText('CINDER LEDGER', W / 2, 168);
+  ctx.strokeText('MOTHBOUND', W / 2, 168);
   const grad = ctx.createLinearGradient(0, 110, 0, 220);
   grad.addColorStop(0, '#ffc53d'); grad.addColorStop(1, '#ff7a29');
   ctx.fillStyle = grad;
-  ctx.fillText('CINDER LEDGER', W / 2, 168);
+  ctx.fillText('MOTHBOUND', W / 2, 168);
   ctx.font = 'italic 25px Georgia, serif';
-  ctx.fillStyle = PALETTE.paper;
-  ctx.fillText('A roguelike deckbuilder in a burning archive', W / 2, 238);
-  ctx.font = '19px Georgia, serif';
-  ctx.fillStyle = PALETTE.textDim;
+  ctx.fillStyle = '#134e4a';
+  ctx.fillText('The archivist\'s deck in the sunlit stacks', W / 2, 238);
+  ctx.font = 'bold 19px Georgia, serif';
+  ctx.fillStyle = '#44403c';
   const lines = [
     'You are the last archivist. Nine floors of entries refuse to close,',
-    'and THE UNBALANCED BOOK waits at the top of the ledger.',
+    'and THE UNBALANCED BOOK waits at the top of the stacks.',
     'Stack Burn and collect it · draw deep with Ink · let Thorn block bite back.',
     'Read enemy intents. Choose your route. Close the book.',
   ];
@@ -59,9 +59,9 @@ export function drawTitle(ctx, game) {
   if (meta.runs > 0) {
     ctx.font = 'bold 17px Georgia, serif';
     ctx.fillStyle = PALETTE.emberHot;
-    ctx.fillText(`Ledger Stamps — runs ${meta.runs} · wins ${meta.wins} · best score ${meta.bestScore}`, W / 2, 438);
+    ctx.fillText(`Moth Stamps — runs ${meta.runs} · wins ${meta.wins} · best score ${meta.bestScore}`, W / 2, 438);
   }
-  button(ctx, game, W / 2 - 190, 478, 380, 64, '▶  OPEN THE LEDGER', 'newRun', {}, { fontSize: 26 });
+  button(ctx, game, W / 2 - 190, 478, 380, 64, '▶  OPEN THE STACKS', 'newRun', {}, { fontSize: 26 });
   if (meta.ascensionUnlocked > 0) {
     ctx.font = 'bold 18px Georgia, serif';
     ctx.fillStyle = PALETTE.paper;
@@ -86,15 +86,15 @@ export function mapNodePos(node, map) {
 export function drawMap(ctx, game) {
   const { run, ui } = game;
   drawBackground(ctx, ui.time, 0.3 + run.floor * 0.05);
-  ctx.fillStyle = 'rgba(10,13,22,0.55)';
+  ctx.fillStyle = 'rgba(253,243,216,0.28)';
   ctx.fillRect(0, 57, W, H - 57);
   drawTopBar(ctx, game);
   ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-  ctx.font = 'bold 30px Georgia, serif';
-  ctx.fillStyle = PALETTE.paper;
-  ctx.fillText('THE BURNING LEDGER', 36, 96);
-  ctx.font = '17px Georgia, serif';
-  ctx.fillStyle = PALETTE.textDim;
+  ctx.font = 'bold 32px Georgia, serif';
+  ctx.fillStyle = '#134e4a';
+  ctx.fillText('🦋 THE MOTHBOUND STACKS', 36, 96);
+  ctx.font = 'bold 17px Georgia, serif';
+  ctx.fillStyle = '#44403c';
   ctx.fillText('Choose the next room. Every route ends at the Book.', 36, 128);
   // legend
   Object.entries(NODE_TYPES).forEach(([key, info], i) => {
@@ -104,7 +104,7 @@ export function drawMap(ctx, game) {
     ctx.strokeStyle = info.color; ctx.lineWidth = 2; ctx.stroke();
     ctx.fillStyle = info.color; ctx.font = '16px Georgia, serif'; ctx.textAlign = 'center';
     ctx.fillText(info.icon, 56, y + 1);
-    ctx.textAlign = 'left'; ctx.fillStyle = PALETTE.textDim; ctx.font = '16px Georgia, serif';
+    ctx.textAlign = 'left'; ctx.fillStyle = '#292524'; ctx.font = 'bold 17px Georgia, serif';
     ctx.fillText(info.label, 82, y + 1);
   });
   // edges
@@ -129,31 +129,33 @@ export function drawMap(ctx, game) {
     const info = NODE_TYPES[node.type];
     const isReachable = reachable.has(node.id);
     const isCurrent = node.id === run.currentNodeId;
-    const r = node.type === 'boss' ? 30 : node.type === 'elite' ? 23 : 19;
+    const r = node.type === 'boss' ? 37 : node.type === 'elite' ? 29 : 25;
     if (isReachable) {
       const pulse = 1 + Math.sin(ui.time * 4) * 0.1;
       ctx.beginPath(); ctx.arc(pos.x, pos.y, r * pulse + 7, 0, Math.PI * 2);
       ctx.strokeStyle = 'rgba(255,197,61,0.75)'; ctx.lineWidth = 3; ctx.stroke();
     }
     ctx.beginPath(); ctx.arc(pos.x, pos.y, r, 0, Math.PI * 2);
-    ctx.fillStyle = node.visited ? '#7c2d12' : isReachable ? '#3a2a1f' : '#1d2336';
+    ctx.fillStyle = node.visited ? '#c2410c' : isReachable ? '#0f766e' : '#fef3c7';
     ctx.fill();
     ctx.strokeStyle = isCurrent ? PALETTE.emberHot : info.color;
     ctx.lineWidth = isCurrent || isReachable ? 3.5 : 2;
     ctx.stroke();
     ctx.fillStyle = node.visited || isReachable ? '#f7ecd2' : info.color;
-    ctx.font = `${node.type === 'boss' ? 34 : 22}px Georgia, serif`;
+    ctx.font = `${node.type === 'boss' ? 40 : 27}px Georgia, serif`;
     ctx.textAlign = 'center';
     ctx.fillText(info.icon, pos.x, pos.y + 1);
     if (node.type === 'boss') {
-      ctx.font = 'bold 17px Georgia, serif';
-      ctx.fillStyle = '#ff8a8a';
-      ctx.fillText('THE UNBALANCED BOOK', pos.x, pos.y - 52);
+      ctx.font = 'bold 19px Georgia, serif';
+      ctx.fillStyle = '#be123c';
+      ctx.textAlign = 'left';
+      ctx.fillText('♛ THE UNBALANCED BOOK', pos.x + 46, pos.y + 1);
+      ctx.textAlign = 'center';
     }
     if (isReachable) {
       ui.hits.push({ x: pos.x - r - 6, y: pos.y - r - 6, w: (r + 6) * 2, h: (r + 6) * 2, action: 'node', node });
       ctx.font = 'bold 14.5px Georgia, serif';
-      ctx.fillStyle = PALETTE.emberHot;
+      ctx.fillStyle = '#9a3412';
       ctx.textAlign = 'left';
       ctx.fillText(info.label, pos.x + r + 10, pos.y + 1);
       ctx.textAlign = 'center';
@@ -166,32 +168,38 @@ export function drawReward(ctx, game) {
   const { run, ui } = game;
   drawBackground(ctx, ui.time, 0.4);
   drawTopBar(ctx, game);
+  roundRect(ctx, 230, 74, 820, 164, 18);
+  ctx.fillStyle = 'rgba(253,243,216,0.94)'; ctx.fill();
+  ctx.strokeStyle = '#0f766e'; ctx.lineWidth = 2.5; ctx.stroke();
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.font = 'bold 42px Georgia, serif';
-  ctx.fillStyle = PALETTE.paper;
+  ctx.font = 'bold 44px Georgia, serif';
+  ctx.fillStyle = '#134e4a';
   ctx.fillText(game.rewardTitle || 'ENTRY CLOSED', W / 2, 118);
-  ctx.font = '20px Georgia, serif';
-  ctx.fillStyle = PALETTE.textDim;
+  ctx.font = 'bold 20px Georgia, serif';
+  ctx.fillStyle = '#44403c';
   ctx.fillText(game.rewardText || 'Choose a card for your deck — or skip and stay lean.', W / 2, 158);
   if (game.rewardGold) {
     ctx.font = 'bold 22px Georgia, serif';
-    ctx.fillStyle = PALETTE.emberHot;
+    ctx.fillStyle = '#b45309';
     ctx.fillText(`◈ +${game.rewardGold} Gold`, W / 2, 192);
   }
   if (game.rewardRelic) {
     const relic = RELIC_BY_ID[game.rewardRelic];
     ctx.font = 'bold 22px Georgia, serif';
-    ctx.fillStyle = PALETTE.teal;
+    ctx.fillStyle = '#0f766e';
     ctx.fillText(`${relic.icon} Relic gained: ${relic.name} — ${relic.text}`, W / 2, 224);
   }
   const choices = game.rewardChoices || [];
   choices.forEach((id, i) => {
-    const x = W / 2 + (i - (choices.length - 1) / 2) * 250 - 94;
+    const x = W / 2 + (i - (choices.length - 1) / 2) * 288 - 105;
     const hover = ui.hoverReward === i;
-    drawCard(ctx, makeCard(id), x, hover ? 238 : 256, { scale: 1.12, hover });
-    ui.hits.push({ x, y: 238, w: 188, h: 264, action: 'rewardCard', index: i });
+    drawCard(ctx, makeCard(id), x, hover ? 232 : 248, { scale: 1.25, hover });
+    ui.hits.push({ x, y: 232, w: 210, h: 295, action: 'rewardCard', index: i });
   });
-  button(ctx, game, W / 2 - 150, 576, 300, 56, 'SKIP — STAY LEAN', 'rewardSkip');
+  ctx.font = 'bold 19px Georgia, serif';
+  ctx.fillStyle = '#134e4a';
+  ctx.fillText(`🦋 Your deck: ${run.deck.length} cards · HP ${run.hp}/${run.maxHp} · Floor ${run.floor + 1} of 9 → BOSS ♛`, W / 2, 568);
+  button(ctx, game, W / 2 - 150, 592, 300, 56, 'SKIP — STAY LEAN', 'rewardSkip');
   drawFloaters(ctx, ui);
 }
 

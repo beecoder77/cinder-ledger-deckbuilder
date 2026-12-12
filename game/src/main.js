@@ -1,4 +1,4 @@
-// CINDER LEDGER — boot, screen flow and event animation.
+// MOTHBOUND — boot, screen flow and event animation.
 // Screens: title → map → combat → reward / rest / shop / event /
 // treasure → map … → boss → the run's last page.
 
@@ -352,7 +352,7 @@ function frame(now) {
   }
   ctx.restore();
   if (statusEl && game.run) {
-    statusEl.textContent = `CINDER LEDGER · seed ${game.run.seed} · floor ${game.run.floor} · HP ${game.run.hp}/${game.run.maxHp} · deck ${game.run.deck.length}`;
+    statusEl.textContent = `MOTHBOUND · seed ${game.run.seed} · floor ${game.run.floor} · HP ${game.run.hp}/${game.run.maxHp} · deck ${game.run.deck.length}`;
   }
   requestAnimationFrame(frame);
 }

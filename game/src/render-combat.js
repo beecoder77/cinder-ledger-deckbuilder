@@ -12,37 +12,39 @@ import { routeSoFar } from './map-gen.js';
 
 export function drawBackground(ctx, time, heat = 0.5) {
   const grad = ctx.createLinearGradient(0, 0, 0, H);
-  grad.addColorStop(0, '#10141f');
-  grad.addColorStop(0.55, '#1a1f30');
-  grad.addColorStop(1, '#2a1a12');
+  grad.addColorStop(0, '#fdf3d8');
+  grad.addColorStop(0.5, '#f7e3b8');
+  grad.addColorStop(1, '#eecfa0');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, W, H);
-  // burning shelves: rows of book spines, some already ash
+  // sunlit stacks: rows of saturated book spines on teal shelves
   for (let row = 0; row < 4; row++) {
     const y = 70 + row * 92;
-    ctx.fillStyle = 'rgba(0,0,0,0.35)';
+    ctx.fillStyle = '#0f766e';
     ctx.fillRect(0, y + 62, W, 8);
     for (let x = 6; x < W; x += 26) {
       const seed = Math.sin(x * 12.9898 + row * 78.233) * 43758.5453;
       const frac = seed - Math.floor(seed);
       const bh = 44 + frac * 18;
-      const burnt = frac < heat * 0.45;
-      ctx.fillStyle = burnt ? '#26221f' : ['#4a3226', '#374151', '#5b3a2e', '#2f3e46', '#54402a'][Math.floor(frac * 5) % 5];
+      const lit = frac < heat * 0.3;
+      ctx.fillStyle = ['#0d9488', '#e11d48', '#f59e0b', '#7c3aed', '#65a30d', '#0284c7', '#db2777'][Math.floor(frac * 7) % 7];
       ctx.fillRect(x, y + 62 - bh, 20, bh);
-      if (burnt && frac > heat * 0.45 - 0.08) {
-        ctx.fillStyle = `rgba(255,${110 + Math.floor(Math.sin(time * 6 + x) * 40)},40,0.85)`;
+      ctx.fillStyle = 'rgba(255,255,255,0.35)';
+      ctx.fillRect(x + 3, y + 62 - bh + 6, 14, 3);
+      if (lit) {
+        ctx.fillStyle = `rgba(255,${170 + Math.floor(Math.sin(time * 6 + x) * 30)},60,0.9)`;
         ctx.fillRect(x, y + 60 - bh, 20, 3);
       }
     }
   }
   // floor glow
   const glow = ctx.createRadialGradient(W / 2, H + 80, 60, W / 2, H + 80, 760);
-  glow.addColorStop(0, 'rgba(255,122,41,0.34)');
-  glow.addColorStop(1, 'rgba(255,122,41,0)');
+  glow.addColorStop(0, 'rgba(255,197,61,0.4)');
+  glow.addColorStop(1, 'rgba(255,197,61,0)');
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, W, H);
-  // drifting embers
-  ctx.fillStyle = 'rgba(255,197,61,0.75)';
+  // drifting moth-light motes
+  ctx.fillStyle = 'rgba(217,119,6,0.65)';
   for (let i = 0; i < 42; i++) {
     const ex = ((i * 173 + time * (14 + (i % 5) * 6)) % W);
     const ey = H - ((i * 97 + time * (22 + (i % 7) * 5)) % H);
@@ -58,15 +60,15 @@ function drawArchivist(ctx, x, y, time, block) {
   ctx.fillStyle = 'rgba(0,0,0,0.4)';
   ctx.beginPath(); ctx.ellipse(0, 96, 62, 14, 0, 0, Math.PI * 2); ctx.fill();
   // coat
-  ctx.fillStyle = '#233047';
+  ctx.fillStyle = '#0f766e';
   ctx.beginPath();
   ctx.moveTo(-38, 92); ctx.quadraticCurveTo(-46, 0, -20, -52);
   ctx.lineTo(20, -52); ctx.quadraticCurveTo(46, 0, 38, 92);
   ctx.closePath(); ctx.fill();
   ctx.strokeStyle = PALETTE.ember; ctx.lineWidth = 3;
   ctx.beginPath(); ctx.moveTo(0, -52); ctx.lineTo(0, 92); ctx.stroke();
-  // scarf of paper
-  ctx.fillStyle = PALETTE.paper;
+  // coral scarf
+  ctx.fillStyle = '#ff6b5e';
   ctx.beginPath();
   ctx.moveTo(-24, -56); ctx.quadraticCurveTo(0, -38, 24, -56);
   ctx.quadraticCurveTo(16, -30, 6, -34); ctx.quadraticCurveTo(-4, -26, -14, -34);
@@ -74,7 +76,7 @@ function drawArchivist(ctx, x, y, time, block) {
   // head + hat
   ctx.fillStyle = '#e8c39a';
   ctx.beginPath(); ctx.arc(0, -72, 21, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#171c2b';
+  ctx.fillStyle = '#134e4a';
   ctx.fillRect(-34, -92, 68, 8);
   ctx.fillRect(-20, -122, 40, 32);
   ctx.fillStyle = PALETTE.emberHot;
@@ -108,10 +110,10 @@ function drawArchivist(ctx, x, y, time, block) {
 }
 
 const ART_COLORS = {
-  wraith: ['#312e4a', '#a78bfa'], golem: ['#3f3a33', '#ffc53d'], moth: ['#4a3a2a', '#f3e5c3'],
-  fiend: ['#4a1f24', '#e5484d'], serpent: ['#1f3a2e', '#7ac74f'], collector: ['#33302b', '#ff7a29'],
-  imp: ['#2e2a4a', '#38bdf8'], shark: ['#22384a', '#e2e8f0'], auditor: ['#26221f', '#facc15'],
-  binder: ['#3a2a1f', '#ff7a29'], book: ['#2b1a2e', '#e5484d'],
+  wraith: ['#6d28d9', '#f5d0fe'], golem: ['#b45309', '#fef3c7'], moth: ['#0d9488', '#fda4af'],
+  fiend: ['#be123c', '#fecdd3'], serpent: ['#15803d', '#bbf7d0'], collector: ['#c2410c', '#ffedd5'],
+  imp: ['#2563eb', '#bfdbfe'], shark: ['#0369a1', '#e0f2fe'], auditor: ['#4338ca', '#facc15'],
+  binder: ['#a16207', '#fef9c3'], book: ['#701a3d', '#fda4af'],
 };
 
 function drawEnemyFigure(ctx, enemy, x, y, time) {
@@ -260,9 +262,9 @@ export function drawTopBar(ctx, game) {
   ctx.fillRect(0, 54, W, 3);
   ctx.textBaseline = 'middle';
   ctx.textAlign = 'left';
-  ctx.font = 'bold 21px Georgia, serif';
+  ctx.font = 'bold 24px Georgia, serif';
   ctx.fillStyle = PALETTE.paper;
-  ctx.fillText('CINDER LEDGER', 18, 28);
+  ctx.fillText('🦋 MOTHBOUND', 18, 28);
   // HP
   ctx.font = 'bold 19px Georgia, serif';
   ctx.fillStyle = '#e5484d';
@@ -290,17 +292,17 @@ export function drawTopBar(ctx, game) {
   // route ribbon: rooms climbed -> boss (the map, inside combat)
   const route = routeSoFar(run.map);
   const total = run.map.floors + 1;
-  const ribbonX = W - 330;
-  ctx.font = 'bold 12px Georgia, serif';
-  ctx.fillStyle = PALETTE.textDim;
-  ctx.fillText('ROUTE', ribbonX, 14);
+  const ribbonX = W - 356;
+  ctx.font = 'bold 13px Georgia, serif';
+  ctx.fillStyle = PALETTE.emberHot;
+  ctx.fillText('MAP · ROUTE → BOSS ♛', ribbonX, 13);
   for (let i = 0; i < total; i++) {
-    const x = ribbonX + 8 + i * 31;
+    const x = ribbonX + 10 + i * 34;
     const node = route[i];
     const isBoss = i === total - 1;
     const done = i < route.length;
     const current = i === route.length - 1;
-    ctx.beginPath(); ctx.arc(x, 36, isBoss ? 13 : 10, 0, Math.PI * 2);
+    ctx.beginPath(); ctx.arc(x, 37, isBoss ? 15 : 12, 0, Math.PI * 2);
     ctx.fillStyle = done ? (isBoss ? '#e5484d' : '#7c2d12') : '#262e47';
     ctx.fill();
     ctx.strokeStyle = current ? PALETTE.emberHot : done ? PALETTE.ember : '#475069';
@@ -314,7 +316,7 @@ export function drawTopBar(ctx, game) {
     if (i < total - 1) {
       ctx.strokeStyle = i < route.length - 1 ? PALETTE.ember : '#3a4258';
       ctx.lineWidth = 2.5;
-      ctx.beginPath(); ctx.moveTo(x + 11, 36); ctx.lineTo(x + 20, 36); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x + 13, 37); ctx.lineTo(x + 21, 37); ctx.stroke();
     }
   }
 }
@@ -333,8 +335,10 @@ export function drawCombat(ctx, game) {
   // player
   drawArchivist(ctx, 215, 322, ui.time, combat.player.block);
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.font = 'bold 19px Georgia, serif';
-  ctx.fillStyle = PALETTE.paper;
+  ctx.font = 'bold 20px Georgia, serif';
+  ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(253,243,216,0.9)';
+  ctx.strokeText('THE ARCHIVIST', 215, 452);
+  ctx.fillStyle = '#1c1917';
   ctx.fillText('THE ARCHIVIST', 215, 452);
   // player hp + block plate
   roundRect(ctx, 130, 466, 170, 30, 8);
@@ -353,7 +357,7 @@ export function drawCombat(ctx, game) {
   if (incoming > 0 && !combat.over) {
     ctx.font = 'bold 16px Georgia, serif';
     ctx.fillStyle = incoming > combat.player.block ? '#ff8a8a' : PALETTE.teal;
-    ctx.fillText(`⚠ incoming ${incoming}`, 215, 544);
+    ctx.fillText(`⚠ incoming ${incoming}`, 148, 544);
   }
 
   // enemies
@@ -385,8 +389,10 @@ export function drawCombat(ctx, game) {
     ctx.fillStyle = label.danger > 0 ? '#ffd7d7' : PALETTE.paper;
     ctx.fillText(text, pos.x, badgeY + 1);
     // name + hp bar
-    ctx.font = 'bold 19px Georgia, serif';
-    ctx.fillStyle = PALETTE.paper;
+    ctx.font = 'bold 20px Georgia, serif';
+    ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(253,243,216,0.9)';
+    ctx.strokeText(enemy.name, pos.x, pos.y + 124);
+    ctx.fillStyle = '#1c1917';
     ctx.fillText(enemy.name, pos.x, pos.y + 124);
     const barW = 190;
     roundRect(ctx, pos.x - barW / 2, pos.y + 136, barW, 20, 7);
@@ -400,15 +406,18 @@ export function drawCombat(ctx, game) {
     ctx.fillStyle = '#ffffff';
     const blockText = enemy.block > 0 ? `  🛡${enemy.block}` : '';
     ctx.fillText(`${enemy.hp} / ${enemy.maxHp}${blockText}`, pos.x, pos.y + 147);
-    statusChips(ctx, enemy.status, pos.x, pos.y + 162);
+    statusChips(ctx, enemy.status, pos.x + 158, pos.y + 134);
     ui.hits.push({ x: pos.x - 95, y: pos.y - 130, w: 190, h: 260, action: 'enemy', enemy });
   });
 
   // turn banner
-  ctx.font = 'bold 17px Georgia, serif';
-  ctx.fillStyle = PALETTE.textDim;
   ctx.textAlign = 'left';
-  ctx.fillText(`TURN ${combat.turn}`, 18, 84);
+  roundRect(ctx, 12, 68, 104, 32, 9);
+  ctx.fillStyle = 'rgba(19,78,74,0.94)'; ctx.fill();
+  ctx.strokeStyle = PALETTE.emberHot; ctx.lineWidth = 1.8; ctx.stroke();
+  ctx.font = 'bold 18px Georgia, serif';
+  ctx.fillStyle = '#fef3c7';
+  ctx.fillText(`TURN ${combat.turn}`, 24, 85);
   if (combat.powers.pyre > 0) ctx.fillText(`♨ Pyre Account ${combat.powers.pyre}`, 18, 108);
   if (combat.powers.archive > 0) ctx.fillText(`✎ Deep Archive +${combat.powers.archive}`, 18, 132);
 
@@ -444,7 +453,7 @@ export function drawCombat(ctx, game) {
   ctx.fillStyle = PALETTE.teal;
   ctx.fillText('ENERGY', ex, ey + 58);
   // end turn button
-  const bx = 1046; const by = 452;
+  const bx = 1058; const by = 466;
   const spent = combat.energy === 0;
   roundRect(ctx, bx, by, 196, 58, 14);
   const bgrad = ctx.createLinearGradient(bx, by, bx, by + 58);
@@ -459,21 +468,17 @@ export function drawCombat(ctx, game) {
 
   // hand fan
   const hand = combat.piles.hand;
-  const layout = handLayout(hand.length, W / 2 + 30, 492);
+  const layout = handLayout(hand.length, W / 2 - 16, 458);
   hand.forEach((inst, i) => {
     const pos = layout[i];
     const hover = ui.hoverCard === i;
     const selected = ui.selectedCard === i;
     const lift = hover || selected ? -64 : 0;
-    drawCard(ctx, inst, pos.x, pos.y + lift, {
-      hover, selected, playable: canPlay(combat, i),
+    drawCard(ctx, inst, pos.x + 5, pos.y + lift, {
+      hover, selected, playable: canPlay(combat, i), scale: 0.94,
       angle: hover || selected ? 0 : pos.angle,
     });
-    ui.hits.push({ x: pos.x, y: pos.y + lift, w: CARD_W, h: 236, action: 'card', index: i });
-    // hotkey hint
-    ctx.font = 'bold 14px Georgia, serif';
-    ctx.fillStyle = 'rgba(247,236,210,0.75)';
-    ctx.fillText(String(i + 1), pos.x + CARD_W / 2, 706);
+    ui.hits.push({ x: pos.x, y: pos.y + lift, w: CARD_W, h: 222, action: 'card', index: i });
   });
   if (ui.selectedCard != null) {
     ctx.font = 'bold 19px Georgia, serif';
@@ -494,7 +499,7 @@ function drawPile(ctx, x, y, count, label, color) {
   }
   ctx.fillStyle = PALETTE.emberHot;
   ctx.font = '26px Georgia, serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText('♨', 3, -18);
+  ctx.fillText('🦋', 3, -18);
   ctx.fillStyle = '#ffffff';
   ctx.font = 'bold 26px Georgia, serif';
   ctx.fillText(String(count), 3, 16);

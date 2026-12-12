@@ -1,7 +1,7 @@
-// CINDER LEDGER — shared tuning, palette and layout constants.
-// The last archivist climbs a burning ledger: every room is an entry that
-// refuses to be closed, every card is a tool of the trade, and the boss at
-// the top of the book is the account that never balanced.
+// MOTHBOUND — shared tuning, palette and layout constants.
+// The last archivist climbs the sunlit stacks by moth-light: every room
+// is a page that refuses to turn, and the boss at the top is the book
+// that never balanced.
 
 export const W = 1280;
 export const H = 720;
@@ -26,10 +26,10 @@ export const PALETTE = {
 };
 
 export const ARCHETYPES = {
-  ember: { name: 'EMBER', color: PALETTE.ember, dark: '#7c2d12', blurb: 'Stack Burn, then collect.' },
+  ember: { name: 'BURN', color: PALETTE.ember, dark: '#7c2d12', blurb: 'Stack Burn, then collect.' },
   ink: { name: 'INK', color: PALETTE.violet, dark: '#4c1d95', blurb: 'Draw, retain, compound.' },
   thorn: { name: 'THORN', color: PALETTE.thorn, dark: '#365314', blurb: 'Block that bites back.' },
-  plain: { name: 'LEDGER', color: PALETTE.paperDim, dark: '#57534e', blurb: 'Tools of the trade.' },
+  plain: { name: 'PAPER', color: PALETTE.paperDim, dark: '#57534e', blurb: 'Tools of the trade.' },
 };
 
 export const TUNING = {

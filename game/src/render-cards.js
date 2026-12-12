@@ -97,11 +97,16 @@ export function drawCard(ctx, inst, x, y, opts = {}) {
   ctx.restore();
   // name
   ctx.fillStyle = '#1c1917';
-  ctx.font = `bold ${16.5 * scale}px Georgia, serif`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  const name = def.name.length > 16 ? def.name.slice(0, 15) + '…' : def.name;
-  ctx.fillText(name, w / 2 + 16 * scale, 22 * scale);
+  // shrink-to-fit: a card name is never truncated, however long it is
+  let nameSize = 16.5 * scale;
+  ctx.font = `bold ${nameSize}px Georgia, serif`;
+  while (ctx.measureText(def.name).width > w - 58 * scale && nameSize > 10 * scale) {
+    nameSize -= 0.5 * scale;
+    ctx.font = `bold ${nameSize}px Georgia, serif`;
+  }
+  ctx.fillText(def.name, w / 2 + 18 * scale, 22 * scale);
   // cost orb
   const cost = costOverride != null ? costOverride : cardCost(inst);
   ctx.beginPath();
@@ -160,13 +165,13 @@ export function drawCard(ctx, inst, x, y, opts = {}) {
 
 // Fan layout for the hand: centre card highest, edges angled.
 export function handLayout(count, cx, baseY) {
-  const spacing = count <= 5 ? 161 : Math.min(161, 880 / count);
+  const spacing = count <= 5 ? 156 : Math.min(156, 880 / count);
   const out = [];
   for (let i = 0; i < count; i++) {
     const t = count === 1 ? 0 : (i / (count - 1)) * 2 - 1;
     out.push({
       x: cx + (i - (count - 1) / 2) * spacing - CARD_W / 2,
-      y: baseY + Math.abs(t) * 26,
+      y: baseY + Math.abs(t) * 12,
       angle: t * 0.09,
     });
   }

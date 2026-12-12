@@ -1,4 +1,4 @@
-// CINDER LEDGER — hand-in program (Node 22, standard library only).
+// MOTHBOUND — hand-in program (Node 22, standard library only).
 // A roguelike deckbuilder in a burning archive: branching room map,
 // 40 cards across Ember/Ink/Thorn archetypes, enemy intents, relics,
 // seals, and THE UNBALANCED BOOK at the top of the ledger.

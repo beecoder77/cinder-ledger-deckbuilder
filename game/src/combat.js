@@ -318,10 +318,10 @@ export function intentLabel(run, enemy) {
   const scale = 1 + run.floor * 0.02 + run.ascension * 0.06;
   const hit = Math.round(intent.value * scale) + enemy.status.strength;
   switch (intent.kind) {
-    case 'attack': return { icon: '⚔', text: `${hit}`, danger: hit };
-    case 'attack2': return { icon: '⚔', text: `${hit}×2`, danger: hit * 2 };
-    case 'block': return { icon: '🛡', text: `${intent.value}`, danger: 0 };
-    case 'buff': return { icon: '▲', text: `+${intent.value} STR`, danger: 0 };
+    case 'attack': return { icon: '⚔', text: `ATTACK ${hit}`, danger: hit };
+    case 'attack2': return { icon: '⚔', text: `ATTACK ${hit}×2`, danger: hit * 2 };
+    case 'block': return { icon: '🛡', text: `DEFEND ${intent.value}`, danger: 0 };
+    case 'buff': return { icon: '▲', text: `BUFF +${intent.value} STR`, danger: 0 };
     case 'debuff': case 'weak': return { icon: '▽', text: 'WEAKEN', danger: 0 };
     case 'charge': return { icon: '◉', text: 'CHARGING', danger: intent.value };
     case 'summon': return { icon: '✚', text: 'SUMMON', danger: 0 };
