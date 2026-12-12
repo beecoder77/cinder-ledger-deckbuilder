@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CINDER LEDGER — a roguelike deckbuilder in a burning archive</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #10141f; color: #f5ecd7;
+    font-family: Georgia, 'Times New Roman', serif; }
+  main { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px; }
+  canvas { width: min(1280px, 98vw); height: auto; border: 2px solid #7c2d12;
+    border-radius: 10px; box-shadow: 0 12px 48px rgba(0,0,0,0.6); background: #141824; }
+  #status { font-size: 14px; color: #b8b0a0; letter-spacing: 0.04em; }
+</style>
+</head>
+<body>
+<main>
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div id="status">CINDER LEDGER — click OPEN THE LEDGER to begin. Keys 1–5 play cards, E ends the turn.</div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
